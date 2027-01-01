@@ -111,10 +111,40 @@ DB.ready.then(async function () {
   };
 
   try { await load(); } catch (e) { console.error(e); $('n').textContent = ''; return say('m', '讀不到資料，請重新整理。', true); }
-  // 從手機「分享」進來，或首頁按新增
-  var p = new URLSearchParams(location.search), t = p.get('text') || '', u = p.get('url') || (t.match(/https?:\/\/[^\s]+/) || [''])[0];
-  if (p.get('new') || p.get('title') || t || u) {
-    history.replaceState(null, '', location.pathname);
-    open({ url: u, title: p.get('title') || '', content: t.replace(u, '').trim() });
+  // 有些 App（例如 LINE 訊息）只能複製，不能分享到別的 App
+  $('paste').onclick = async function () {
+    var c; try { c = (await navigator.clipboard.readText()).trim(); } catch (e) { return say('m', '手機沒有允許讀取複製的內容。請在跳出的視窗按「允許」，或按「新增一筆新知」自己貼上。', true); }
+    if (!c) return say('m', '目前沒有複製任何文字。', true);
+    take('', c, '');
+  };
+  function take(title, c, link) {
+    var x = (link || (c.match(/https?:\/\/[^\s]+/) || [''])[0]).trim();
+    return quick(x, title.trim(), c.replace(x, '').trim());
+  }
+  // 首頁按新增，或從手機「分享」進來（分享的直接存好，不用再按儲存）
+  var p = new URLSearchParams(location.search), q = ['title', 'text', 'url'].map(function (k) { return (p.get(k) || '').trim(); }), shared = q.some(Boolean);
+  if (shared || p.get('new')) history.replaceState(null, '', location.pathname);
+  if (shared) await take(q[0], q[1], q[2]);
+  else if (p.get('new')) open({});
+
+  async function quick(u, title, text) {
+    if (!Store.parseUrl(u)) { text = [u, text].filter(Boolean).join('\n'); u = ''; }
+    var k = Store.urlKey(u), old = k && rows.find(function (r) { return r.url_key === k; });
+    if (old) return told('這個連結已經收過了', old, false);
+    var g = Store.guess(u) || {}, n = { url: u, content: text === title ? '' : text, platform: g.platform || '', kind: g.kind || '文字' };
+    say('m', '自動存檔中…');
+    n.title = title || await Store.videoTitle(u) || text.split('\n')[0].slice(0, 80) || u;
+    try { n.id = await Store.saveItem(n); }
+    catch (e) { say('m', '沒有自動存成功，請按「儲存」再試一次。', true); delete n.id; return open(n); }
+    await load().catch(function (e) { console.error(e); });
+    told('已自動存好', rows.find(function (r) { return r.id === n.id; }) || n, true);
+  }
+  function told(msg, r, undo) {
+    say('m', msg + '：' + r.title);
+    $('after').hidden = false; $('undo').hidden = !undo;
+    $('edit').onclick = function () { $('after').hidden = true; say('m', ''); open(rows.find(function (x) { return x.id === r.id; }) || r); };
+    $('undo').onclick = async function () {
+      try { await Store.removeItem(r); $('after').hidden = true; say('m', '已取消，沒有留下這一筆。'); await load(); } catch (e) { say('m', '沒有取消成功，請再按一次。', true); }
+    };
   }
 });
