@@ -29,6 +29,7 @@
 | `auth.js`、`登入.html`、`login.js` | 登入檢查 |
 | `phone.js`、`手機顯示設定.html`、`phone-setting.js` | 手機精簡檢視：只在手機作用，擋下寫入、收起修改按鈕、只顯示勾選的頁面；分享進來的素材轉到素材收藏。設定存登入帳號的 `user_metadata.phone_view`，不用資料表。新頁面要在 `config.js` 後面載入 `phone.js`，並補進 `PAGES` |
 | `AI交接紀錄.html`、`handoff.js` | 開工指令，讀改版指南顯示紀錄 |
+| `tab-robot.svg` | `機器人.html` 的瀏覽器分頁圖示，其他頁用 `icon-192.png` |
 | `manifest.json`、`icon-*.png` | 手機安裝；安裝後 Android 的「分享」選單可以直接存進來 |
 | `資料庫建置.sql`、`加入使用者.sql` | 在 Supabase 的 SQL Editor 執行。第二個檔案裡的 email 只在 Supabase 裡填，不可存回來 |
 | `check-privacy.mjs` | 自動個資檢查 |
