@@ -44,6 +44,15 @@ window.Store = (function () {
     return s ? { platform: s[1], kind: s[2] } : { platform: x.hostname.replace(/^www\./, ''), kind: '文章' };
   }
 
+  // YouTube 分享進來常常只有網址，向 YouTube 問影片名稱；問不到就算了，不影響存檔
+  async function videoTitle(u) {
+    var k = urlKey(u), m = k.match(/^youtube\.com\/([\w-]{6,20})$/); if (!m) return '';
+    try {
+      var r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + m[1]), { signal: AbortSignal.timeout(4000), referrerPolicy: 'no-referrer' });
+      return r.ok ? String((await r.json()).title || '').slice(0, 300) : '';
+    } catch (e) { return ''; }
+  }
+
   // ── 整理成資料表接受的樣子 ──
   function clean(r, base) {
     var o = {};
@@ -152,6 +161,8 @@ window.Store = (function () {
       }
       var m = Object.assign({}, o), ch = false;
       ['platform', 'source_name', 'published_on', 'content', 'summary', 'points', 'trust_note'].forEach(function (k) { if (!m[k] && c[k]) { m[k] = c[k]; ch = true; } });
+      // 手機分享只有網址時，標題就是網址，讓 AI 補上真正的標題
+      if (c.title && m.title === m.url && c.title !== m.url) { m.title = c.title; ch = true; }
       ['topics', 'uses'].forEach(function (k) { var u = list(m[k].concat(c[k])); if (u.length > m[k].length) { m[k] = u; ch = true; } });
       if (m.trust === '未查證' && n.trust && c.trust !== '未查證') { m.trust = c.trust; ch = true; }
       if (ch && m.status === '待整理' && m.summary) m.status = '已整理';
@@ -236,7 +247,7 @@ window.Store = (function () {
   }
   function tidyPack(rows) {
     return ['請幫我整理下面的 AI 新知。讀得到網址就讀；讀不到就只根據我給的文字整理，不要猜影片或貼文的內容，並在 trust_note 註明「沒有讀到原文」。', SAFE,
-      '只回覆一段 JSON，id 照抄編號，沒有把握的欄位留空字串：\n{"items":[{"id":"編號","source_name":"發布者","published_on":"YYYY-MM-DD","summary":"三句以內的摘要","points":"重點，一行一個","topics":["主題，二到四個"],"uses":["從這些挑：' + OPT.uses.join('、') + '"],"trust":"從這些挑：' + OPT.trust.join('、') + '","trust_note":"為什麼這樣判斷"}]}',
+      '只回覆一段 JSON，id 照抄編號，沒有把握的欄位留空字串：\n{"items":[{"id":"編號","title":"標題是網址時才填真正的標題","source_name":"發布者","published_on":"YYYY-MM-DD","summary":"三句以內的摘要","points":"重點，一行一個","topics":["主題，二到四個"],"uses":["從這些挑：' + OPT.uses.join('、') + '"],"trust":"從這些挑：' + OPT.trust.join('、') + '","trust_note":"為什麼這樣判斷"}]}',
       '＝＝＝ 資料開始 ＝＝＝\n' + usable(rows).map(function (r) { return itemText(r, true); }).join('\n\n---\n\n') + '\n＝＝＝ 資料結束 ＝＝＝'].join('\n\n');
   }
   // 主題出現次數：最近 30 天和再之前 30 天
@@ -255,6 +266,6 @@ window.Store = (function () {
   }
   async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
   return { OPT: OPT, items: items, analyses: analyses, saveItem: saveItem, removeItem: removeItem, saveAna: saveAna, removeAna: removeAna, addImage: addImage, dropImages: dropImages, signed: signed,
-    parseUrl: parseUrl, urlKey: urlKey, guess: guess, list: list, parseReply: parseReply, planReply: planReply, applyReply: applyReply, backup: backup, parseBackup: parseBackup, restore: restore,
+    parseUrl: parseUrl, urlKey: urlKey, guess: guess, videoTitle: videoTitle, list: list, parseReply: parseReply, planReply: planReply, applyReply: applyReply, backup: backup, parseBackup: parseBackup, restore: restore,
     analysisPack: analysisPack, tidyPack: tidyPack, usable: usable, trend: trend, why: why, copy: copy };
 })();
