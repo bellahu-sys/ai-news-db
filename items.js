@@ -150,6 +150,7 @@ DB.ready.then(async function () {
   var p = new URLSearchParams(location.search), q = ['title', 'text', 'url'].map(function (k) { return (p.get(k) || '').trim(); }), shared = q.some(Boolean);
   if (shared || p.get('new')) history.replaceState(null, '', location.pathname);
   if (Phone.on) { if (shared) Phone.share(q[0], q[1], q[2]); return; } // 手機統一存到素材收藏
+  MatPick.start({ rows: function () { return rows; }, preset: preset, load: load, open: open });
   if (shared) await take(q[0], q[1], q[2]);
   else if (p.get('new')) open({});
 

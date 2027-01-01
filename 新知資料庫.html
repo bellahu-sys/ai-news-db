@@ -2,18 +2,19 @@
 <html lang="zh-Hant-TW" class="locked">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://www.youtube.com; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co https://i.ytimg.com; connect-src 'self' https://*.supabase.co https://www.youtube.com; manifest-src 'self'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="same-origin">
 <title>新知</title>
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="tab-ai.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header><h1>新知</h1><nav aria-label="網站"><a href="index.html">首頁</a><a href="新知資料庫.html" aria-current="page">新知</a><a href="機器人.html">機器人</a><a href="分析與運用.html">分析與運用</a><a href="匯入與備份.html">匯入與備份</a><button data-logout>登出</button></nav></header>
 <main>
+<div class="mat-bar" id="matBar" hidden></div>
 <div class="acts" style="margin:0 0 16px"><button id="new">新增一筆新知</button><button id="paste" class="plain">貼上複製的內容並存檔</button><button id="tidy" class="plain">複製「待整理」給 AI</button></div>
 <div class="bar"><label>搜尋<input id="q" type="search" placeholder="標題、內容、想法"></label><label>主題<select id="ft"></select></label><label>類型<select id="fk"></select></label><label>狀態<select id="fs"></select></label></div>
 <p class="msg" id="m" role="status"></p><div class="acts" id="after" style="margin:10px 0 16px" hidden><button id="edit" type="button">補充想法或主題</button><button id="undo" type="button" class="plain bad">取消這筆</button></div><p class="mut" id="n">讀取中…</p>
@@ -42,6 +43,8 @@
 <script src="lib-supabase.js"></script>
 <script src="auth.js"></script>
 <script src="store.js"></script>
+<script src="cloud-login.js"></script>
+<script src="materials-pick.js"></script>
 <script src="items.js"></script>
 </body>
 </html>

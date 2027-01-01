@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW" class="locked">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://www.youtube.com; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co https://i.ytimg.com; connect-src 'self' https://*.supabase.co https://www.youtube.com; manifest-src 'self'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="same-origin">
@@ -14,6 +14,7 @@
 <body data-zone="robot">
 <header><h1>機器人</h1><nav aria-label="網站"><a href="index.html">首頁</a><a href="新知資料庫.html">新知</a><a href="機器人.html" aria-current="page">機器人</a><a href="分析與運用.html">分析與運用</a><a href="匯入與備份.html">匯入與備份</a><button data-logout>登出</button></nav></header>
 <main>
+<div class="mat-bar" id="matBar" hidden></div>
 <div class="acts" style="margin:0 0 16px"><button id="log">記錄一次實作</button><button id="new" class="plain">新增學習資料</button><button id="part" class="plain">登記零件器材</button><button id="paste" class="plain">貼上複製的內容並存檔</button></div>
 <div class="acts" style="margin:0 0 16px"><a class="btn plain" href="分析與運用.html?robot=1">請 AI 規劃下一次活動</a><button id="tidy" class="plain">複製「待整理」給 AI</button></div>
 <section class="card"><h2>學習路線</h2><p class="mut">做出過關作品，再往下一階段。點一個階段，下面只顯示那個階段的內容。</p><div class="pick" id="stages" style="margin:0"></div></section>
@@ -45,6 +46,8 @@
 <script src="lib-supabase.js"></script>
 <script src="auth.js"></script>
 <script src="store.js"></script>
+<script src="cloud-login.js"></script>
+<script src="materials-pick.js"></script>
 <script src="items.js"></script>
 </body>
 </html>

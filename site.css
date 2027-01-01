@@ -35,6 +35,13 @@ dialog{width:min(820px,100vw - 20px);max-height:calc(100dvh - 20px);border:0;bor
 .stage{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;font-weight:400;background:#fff;color:inherit;border-color:var(--line)}.stage:hover,.stage[aria-pressed=true]{border-color:var(--main)}.stage[aria-pressed=true]{background:#e8eef7}.stage b{display:block;color:var(--main);font-size:17px}.stage span{display:block;font-size:15px}
 .nums{display:flex;flex-wrap:wrap;gap:10px 32px}.nums b{font-size:28px;display:block;line-height:1.3}
 .bar input,.bar select{font-size:16px;font-weight:400}
+/* 待用素材（materials-pick.js） */
+.mat-bar,.mp-row,.mp-head,.mp-to{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mat-bar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:16px}
+.mp-head{justify-content:space-between}.mp-head h3{margin:0;font-size:20px}.mp-to{margin-top:12px}.mp-to label{flex:1;margin:0}.mp-to input{flex:1 1 200px;width:auto}
+.mp-msg{min-height:44px;margin:10px 0;font-weight:700}
+.mp-card{display:flex;gap:14px;border-top:1px solid var(--line);padding:14px 0}.mp-card img,.mp-no{flex:0 0 144px;width:144px;height:90px;object-fit:cover;border-radius:8px;background:var(--bg)}.mp-no{display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.mp-body{overflow-wrap:anywhere}.mp-body p{white-space:pre-wrap;margin:2px 0 8px;max-height:7em;overflow:auto}
 /* 電腦上預設縮小成 80%；手機和平板（觸控）維持原大小。要改比例只改 zoom，下一行的 125 = 100 ÷ 0.8 */
 @media (min-width:900px) and (hover:hover) and (pointer:fine){:root{zoom:.8}dialog{max-height:calc(125dvh - 40px)}}
 /* 手機精簡檢視（phone.js）：收起新增、儲存、刪除和交給 AI 的按鈕 */
