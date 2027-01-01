@@ -4,13 +4,24 @@ window.Store = (function () {
   var BUCKET = 'ai-images';
   // 選項可以增加，已經用過的文字不要改，否則舊資料會篩不到
   var OPT = {
-    kind: ['影片', '貼文', '文章', '文字', '其他'],
+    kind: ['影片', '貼文', '文章', '文字', '其他', '實作紀錄', '零件器材'],
     status: ['待整理', '已整理', '已運用', '封存'],
     trust: ['未查證', '部分查證', '已查證', '有疑慮'],
     uses: ['趨勢分析', '產品點子', '教案', '工作應用', '其他'],
-    akind: ['趨勢分析', '產品點子', '教案', '工作應用', '其他'],
+    akind: ['趨勢分析', '產品點子', '教案', '工作應用', '其他', '機器人學習'],
     astatus: ['草稿', '採用', '進行中', '完成', '擱置']
   };
+  // 機器人專區：就是主題有「機器人」的新知，階段也是主題。tag 已經存進資料，不可改字
+  var ROBOT = '機器人', STAGES = [
+    { tag: '機器人一：機械與結構', learn: '齒輪、槓桿、連桿、重心，怎麼搭才穩', pass: '不用馬達，用手轉就會動的機構' },
+    { tag: '機器人二：馬達與感測', learn: '馬達、距離和顏色感測，用積木程式控制', pass: '會自己避開障礙物的小車' },
+    { tag: '機器人三：設計與解題', learn: '先畫設計圖，定規格，測試、記錄、改良', pass: '自己訂題目，解決家裡一個小問題的機器' },
+    { tag: '機器人四：電路與外殼', learn: '控制板、接線、3D 建模與列印，開始讀寫文字程式', pass: '不靠樂高主機，自己接線、自己做外殼的機器人' },
+    { tag: '機器人五：AI 感知', learn: '收集資料、訓練模型、檢查它為什麼會認錯', pass: '看得懂手勢或物品，並做出反應的機器人' },
+    { tag: '機器人六：真實機器人', learn: 'Python、機器手臂、示範教學、整合與安全', pass: '能穩定完成一件真實工作的機器人' }
+  ];
+  var inRobot = function (r) { return r.topics.some(function (t) { return t === ROBOT || isStage(t); }); };
+  var isStage = function (t) { return STAGES.some(function (s) { return s.tag === t; }); };
   // 欄位名稱等於資料表欄位，不可改名；要加欄位只能新增
   var ITEM = { title: '', kind: '文字', url: '', url_key: '', platform: '', source_name: '', published_on: null, content: '', summary: '', points: '', my_note: '',
     topics: [], uses: [], importance: 3, trust: '未查證', trust_note: '', status: '待整理', has_personal: false, images: [] };
@@ -227,6 +238,7 @@ window.Store = (function () {
     '產品點子': '請提出三到五個可以做成產品的點子。每個點子寫：給誰用、解決什麼困擾、用到哪幾筆新知、最大的矛盾（TRIZ：想改善什麼、會惡化什麼）、最小可以先試做的版本、主要風險。TRIZ 原理編號沒有把握就不要寫。',
     '教案': '請設計一份可以直接上課的教案：對象、時間、學習目標、準備材料、流程（每段幾分鐘）、分層做法（能力高、中、低）、安全與個資提醒、怎麼知道學會了。對象沒有寫明時，先列出你的假設。',
     '工作應用': '請整理哪些新知可以用在日常工作：能省下什麼步驟、怎麼開始、需要準備什麼、有什麼個資或費用上的注意事項。',
+    '機器人學習': '這是親子一起學機器人的資料，最終目標是做出真的機器人。請根據「實作紀錄」判斷目前在哪個階段、哪裡卡住，再規劃下一次活動：目標、時間、材料（優先用「零件器材」裡已經有的，要另外買的請分開列）、步驟、讓孩子自己想的三個問題、可能失敗的地方和檢查方法、安全提醒（電池、焊接、刀具、3D 列印要大人在場）、怎樣算過關。沒有紀錄可以判斷程度時，先列出要問我的問題。六個階段：' + STAGES.map(function (s) { return s.tag + '（過關作品：' + s.pass + '）'; }).join('；') + '。',
     '其他': '請依照我寫的問題分析這些資料。'
   };
   function itemText(r, full) {
@@ -247,7 +259,7 @@ window.Store = (function () {
   }
   function tidyPack(rows) {
     return ['請幫我整理下面的 AI 新知。讀得到網址就讀；讀不到就只根據我給的文字整理，不要猜影片或貼文的內容，並在 trust_note 註明「沒有讀到原文」。', SAFE,
-      '只回覆一段 JSON，id 照抄編號，沒有把握的欄位留空字串：\n{"items":[{"id":"編號","title":"標題是網址時才填真正的標題","source_name":"發布者","published_on":"YYYY-MM-DD","summary":"三句以內的摘要","points":"重點，一行一個","topics":["主題，二到四個"],"uses":["從這些挑：' + OPT.uses.join('、') + '"],"trust":"從這些挑：' + OPT.trust.join('、') + '","trust_note":"為什麼這樣判斷"}]}',
+      '只回覆一段 JSON，id 照抄編號，沒有把握的欄位留空字串：\n{"items":[{"id":"編號","title":"標題是網址時才填真正的標題","source_name":"發布者","published_on":"YYYY-MM-DD","summary":"三句以內的摘要","points":"重點，一行一個","topics":["主題，二到四個；和動手做機器人有關的，另外加上「' + ROBOT + '」和最接近的一個階段：' + STAGES.map(function (s) { return s.tag; }).join('、') + '"],"uses":["從這些挑：' + OPT.uses.join('、') + '"],"trust":"從這些挑：' + OPT.trust.join('、') + '","trust_note":"為什麼這樣判斷"}]}',
       '＝＝＝ 資料開始 ＝＝＝\n' + usable(rows).map(function (r) { return itemText(r, true); }).join('\n\n---\n\n') + '\n＝＝＝ 資料結束 ＝＝＝'].join('\n\n');
   }
   // 主題出現次數：最近 30 天和再之前 30 天
@@ -265,7 +277,7 @@ window.Store = (function () {
     return e && e.code === '23505' ? '這個連結已經收過了，請用搜尋找出原本那一筆。' : '沒有成功，內容還在畫面上。請確認網路後再按一次。';
   }
   async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
-  return { OPT: OPT, items: items, analyses: analyses, saveItem: saveItem, removeItem: removeItem, saveAna: saveAna, removeAna: removeAna, addImage: addImage, dropImages: dropImages, signed: signed,
+  return { OPT: OPT, ROBOT: ROBOT, STAGES: STAGES, inRobot: inRobot, isStage: isStage, items: items, analyses: analyses, saveItem: saveItem, removeItem: removeItem, saveAna: saveAna, removeAna: removeAna, addImage: addImage, dropImages: dropImages, signed: signed,
     parseUrl: parseUrl, urlKey: urlKey, guess: guess, videoTitle: videoTitle, list: list, parseReply: parseReply, planReply: planReply, applyReply: applyReply, backup: backup, parseBackup: parseBackup, restore: restore,
     analysisPack: analysisPack, tidyPack: tidyPack, usable: usable, trend: trend, why: why, copy: copy };
 })();

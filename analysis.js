@@ -63,5 +63,9 @@ DB.ready.then(async function () {
     if (!confirm('確定刪除「' + cur.title + '」嗎？新知本身不會刪除。')) return;
     try { await Store.removeAna(cur.id); $('dlg').close(); await load(); } catch (x) { say('fm', Store.why(x), true); }
   };
-  try { await load(); } catch (e) { console.error(e); $('pick').textContent = $('list').textContent = ''; say('m', '讀不到資料，請重新整理。', true); }
+  try {
+    await load();
+    // 從機器人專區過來：先選好類型和主題，要給哪幾筆仍由使用者勾
+    if (new URLSearchParams(location.search).get('robot')) { $('kind').value = '機器人學習'; $('ft').value = Store.ROBOT; if (!$('ft').value) $('ft').value = ''; pick(); }
+  } catch (e) { console.error(e); $('pick').textContent = $('list').textContent = ''; say('m', '讀不到資料，請重新整理。', true); }
 });
