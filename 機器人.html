@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="locked">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://www.youtube.com; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<title>機器人</title>
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-zone="robot">
+<header><h1>機器人</h1><nav aria-label="網站"><a href="index.html">首頁</a><a href="新知資料庫.html">新知</a><a href="機器人.html" aria-current="page">機器人</a><a href="分析與運用.html">分析與運用</a><a href="匯入與備份.html">匯入與備份</a><button data-logout>登出</button></nav></header>
+<main>
+<div class="acts" style="margin:0 0 16px"><button id="log">記錄一次實作</button><button id="new" class="plain">新增學習資料</button><button id="part" class="plain">登記零件器材</button><button id="paste" class="plain">貼上複製的內容並存檔</button></div>
+<div class="acts" style="margin:0 0 16px"><a class="btn plain" href="分析與運用.html?robot=1">請 AI 規劃下一次活動</a><button id="tidy" class="plain">複製「待整理」給 AI</button></div>
+<section class="card"><h2>學習路線</h2><p class="mut">做出過關作品，再往下一階段。點一個階段，下面只顯示那個階段的內容。</p><div class="pick" id="stages" style="margin:0"></div></section>
+<div class="bar"><label>搜尋<input id="q" type="search" placeholder="標題、內容、想法"></label><label>階段<select id="ft"></select></label><label>類型<select id="fk"></select></label><label>狀態<select id="fs"></select></label></div>
+<p class="msg" id="m" role="status"></p><div class="acts" id="after" style="margin:10px 0 16px" hidden><button id="edit" type="button">補充想法或主題</button><button id="undo" type="button" class="plain bad">取消這筆</button></div><p class="mut" id="n">讀取中…</p>
+<div id="list"></div>
+<dialog id="dlg" aria-labelledby="dt"><form id="f"><h2 id="dt"></h2>
+<label for="url">連結</label><input id="url" inputmode="url" autocomplete="off" placeholder="影片、貼文或文章的網址，沒有可以空白"><p class="mut" id="dup" role="status"></p><p id="open" hidden><a target="_blank" rel="noopener noreferrer">打開原本的網頁</a></p>
+<label for="title">標題</label><input id="title" maxlength="300" placeholder="空白時自動用內容的第一行">
+<label for="content">內容</label><textarea id="content" style="min-height:280px"></textarea>
+<label for="my_note">我的想法</label><textarea id="my_note" placeholder="孩子的反應、下次想試什麼？不要寫姓名和學校。"></textarea>
+<label>可以拿來做什麼</label><div class="checks" id="uses"></div>
+<label for="stage">階段</label><select id="stage"></select>
+<label for="topics">主題（用頓號分開）</label><input id="topics" list="tl" placeholder="例：AI 代理、教學"><datalist id="tl"></datalist>
+<details id="more"><summary>更多欄位</summary>
+<div class="two"><div><label for="kind">類型</label><select id="kind"></select></div><div><label for="platform">平台</label><input id="platform"></div>
+<div><label for="source_name">發布者或頻道</label><input id="source_name"></div><div><label for="published_on">發布日期</label><input id="published_on" type="date"></div>
+<div><label for="status">狀態</label><select id="status"></select></div><div><label for="importance">重要程度（5 最重要）</label><select id="importance"></select></div>
+<div><label for="trust">可信度</label><select id="trust"></select></div><div><label for="trust_note">可信度說明</label><input id="trust_note"></div></div>
+<label for="summary">摘要</label><textarea id="summary"></textarea>
+<label for="points">重點（一行一個）</label><textarea id="points"></textarea></details>
+<label for="pic">照片或截圖（盡量只拍作品，不拍到臉）</label><input id="pic" type="file" accept="image/*" multiple><div class="pics" id="pics"></div>
+<label class="row"><input type="checkbox" id="has_personal">這筆含有個資，不要放進給 AI 的內容</label>
+<p class="msg" id="fm" role="status"></p>
+<div class="acts"><button id="save">儲存</button><button type="button" class="plain" id="close">關閉</button><button type="button" class="plain bad" id="del">刪除</button></div></form></dialog>
+</main>
+<script src="config.js"></script>
+<script src="lib-supabase.js"></script>
+<script src="auth.js"></script>
+<script src="store.js"></script>
+<script src="items.js"></script>
+</body>
+</html>
