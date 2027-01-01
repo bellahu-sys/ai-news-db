@@ -5,7 +5,7 @@ window.DB = (function () {
   var LOGIN = '登入.html';
   var page = decodeURIComponent(location.pathname.split('/').pop() || '') || 'index.html';
   var configured = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(SUPABASE_URL) && /^sb_publishable_/.test(SUPABASE_KEY);
-  var client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  var client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, window.Phone ? { global: { fetch: Phone.fetch } } : {}) : null;
   var user = null;
 
   // 只允許跳回本站的網頁
@@ -33,6 +33,7 @@ window.DB = (function () {
     }
     if (r !== 'ok') { toLogin(); return new Promise(function () {}); }
     document.documentElement.classList.remove('locked');
+    if (window.Phone) Phone.sync(client).catch(function (e) { console.warn(e); });
     client.auth.onAuthStateChange(function (e) { if (e === 'SIGNED_OUT') toLogin(); });
     return client;
   });

@@ -62,7 +62,7 @@ DB.ready.then(async function () {
     $('topics').value = (r.topics || []).join('、'); $('has_personal').checked = !!r.has_personal; $('pic').value = '';
     $('uses').querySelectorAll('input').forEach(function (x) { x.checked = (r.uses || []).indexOf(x.value) >= 0; });
     if (zone) $('stage').value = (r.topics || []).filter(Store.isStage)[0] || '';
-    $('dt').textContent = r.id ? '查看與修改' : !zone ? '新增一筆新知' : r.kind === '實作紀錄' ? '記錄一次實作' : r.kind === '零件器材' ? '登記零件器材' : '新增學習資料'; $('del').hidden = !r.id; $('more').open = !!r.id; say('fm', '');
+    $('dt').textContent = r.id ? (Phone.on ? '查看' : '查看與修改') : !zone ? '新增一筆新知' : r.kind === '實作紀錄' ? '記錄一次實作' : r.kind === '零件器材' ? '登記零件器材' : '新增學習資料'; $('del').hidden = !r.id; $('more').open = !!r.id; say('fm', '');
     start = JSON.stringify(read()); look(); drawPics(); $('dlg').showModal(); $('dlg').scrollTop = 0;
   }
   // 貼上連結後：判斷平台與類型、提醒是否收過
@@ -149,6 +149,7 @@ DB.ready.then(async function () {
   // 首頁按新增，或從手機「分享」進來（分享的直接存好，不用再按儲存）
   var p = new URLSearchParams(location.search), q = ['title', 'text', 'url'].map(function (k) { return (p.get(k) || '').trim(); }), shared = q.some(Boolean);
   if (shared || p.get('new')) history.replaceState(null, '', location.pathname);
+  if (Phone.on) { if (shared) Phone.share(q[0], q[1], q[2]); return; } // 手機統一存到素材收藏
   if (shared) await take(q[0], q[1], q[2]);
   else if (p.get('new')) open({});
 

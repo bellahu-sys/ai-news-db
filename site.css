@@ -37,3 +37,7 @@ dialog{width:min(820px,100vw - 20px);max-height:calc(100dvh - 20px);border:0;bor
 .bar input,.bar select{font-size:16px;font-weight:400}
 /* 電腦上預設縮小成 80%；手機和平板（觸控）維持原大小。要改比例只改 zoom，下一行的 125 = 100 ÷ 0.8 */
 @media (min-width:900px) and (hover:hover) and (pointer:fine){:root{zoom:.8}dialog{max-height:calc(125dvh - 40px)}}
+/* 手機精簡檢視（phone.js）：收起新增、儲存、刪除和交給 AI 的按鈕 */
+.phone-bar{margin:0;overflow-anchor:none;padding:6px 14px;text-align:center;background:#fff7d6;color:#4a3b00;font-size:14px}
+.phone :is(#new,#log,#part,#paste,#tidy,#save,#del,#pic,label[for=pic],[data-rm],#after,a[href*="?new="],a[href*="?robot="]){display:none!important}
+.phone section:has(#cp){display:none}

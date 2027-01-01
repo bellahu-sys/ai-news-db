@@ -35,7 +35,7 @@ DB.ready.then(async function () {
   function open(r) {
     cur = r; F.forEach(function (k) { $(k).value = r[k] || ''; }); $('akind').value = r.kind || '趨勢分析'; $('status').value = r.status || '草稿';
     $('src').innerHTML = checks(items, new Set(r.item_ids || [])) || '還沒有新知。';
-    $('dt').textContent = r.id ? '查看與修改' : '新增分析結果'; $('del').hidden = !r.id; say('fm', ''); start = JSON.stringify(read()); $('dlg').showModal(); $('dlg').scrollTop = 0;
+    $('dt').textContent = r.id ? (Phone.on ? '查看' : '查看與修改') : '新增分析結果'; $('del').hidden = !r.id; say('fm', ''); start = JSON.stringify(read()); $('dlg').showModal(); $('dlg').scrollTop = 0;
   }
   function shut() { if (JSON.stringify(read()) === start || confirm('有修改還沒儲存，確定要關閉嗎？')) $('dlg').close(); }
 
